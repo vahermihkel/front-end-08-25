@@ -1,5 +1,6 @@
 import { useState } from "react"
 import keskusedFailist from "../../data/esindused.json"
+import { Link } from "react-router-dom";
 
 function Esindused() {
   const [linn, setLinn] = useState("Tallinn");
@@ -15,6 +16,17 @@ function Esindused() {
     setKeskused([...keskused]);
   }
 
+  function arvutaKokku() {
+    let sum = 0;
+    keskused.forEach(item => sum = sum + item.keskus.length)
+    return sum;
+  }
+
+  function otsi(otsing) {
+    const vastus = keskusedFailist.filter(item => item.keskus.includes(otsing));
+    setKeskused(vastus);
+  }
+
   return (
     <div>
       <button className={linn === "Tallinn" ? "esindus-aktiivne": undefined} onClick={() => setLinn("Tallinn")}>Tallinn (6)</button>
@@ -25,11 +37,20 @@ function Esindused() {
 
       {linn === "Tallinn" &&
       <>
+        <input onChange={(e) => otsi(e.target.value)} type="text" />
+        <div>Keskusi kokku: {keskused.length}</div>
         <button onClick={sorteeriAZ}>Sorteeri A-Z</button>
         <button onClick={sorteeriZA}>Sorteeri Z-A</button>
        {keskused.map(item => 
-        <div key={item.keskus}>{item.keskus}</div>
+        <div key={item.keskus}>
+          {item.keskus}
+          <Link to={"/esindus/" + item.keskus}>
+            <button>Vt detailsemalt</button>
+          </Link>
+        </div>
        )}
+
+       <div>Kõikide keskuste tähemärgid kokku: {arvutaKokku()}</div>
       </>}
 
       {linn === "Tartu" &&

@@ -1,0 +1,4 @@
+[
+  {"nimi": "Audi", "hind": 40000, "aktiivne": true, "pilt": "", "kogus": 4},
+  {"nimi": "BMW", "hind": 28177, "aktiivne": false, "pilt": "", "kogus": 1}
+]

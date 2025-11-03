@@ -1,5 +1,7 @@
 import { useState } from "react"
 import autodAndmebaasist from "../../data/autod.json"
+import { Link } from "react-router-dom";
+import { Table } from "react-bootstrap";
 
 // const autodAndmebaasist = [
 //     "Audi",
@@ -44,7 +46,7 @@ function HaldaAutod() {
       <input onChange={(e) => setAuto({...auto, pilt: e.target.value})} type="text" /> <br />
       <button onClick={sisesta}>Sisesta</button>
 
-      <table>
+      <Table striped bordered hover>
         <thead>
           <tr>
             <th>Index</th>
@@ -54,6 +56,7 @@ function HaldaAutod() {
             <th>Auto aktiivne</th>
             <th>Auto pilt</th>
             <th>Kustuta nupp</th>
+            <th>Muuda nupp</th>
           </tr>
         </thead>
         <tbody>
@@ -66,10 +69,15 @@ function HaldaAutod() {
               <td>{auto.aktiivne ? "Aktiivne" : "Mitteaktiivne"}</td>
               <td>{auto.pilt}</td>
               <td><button onClick={() => kustuta(index)}>x</button></td>
+              <td>
+                <Link to={"/muuda-auto/" + index}>
+                  <button>Muuda</button>
+                </Link>
+              </td>
             </tr>
           )}
         </tbody>
-      </table>
+      </Table>
     </div>
   )
 }

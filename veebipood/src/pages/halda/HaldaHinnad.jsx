@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import hinnadFailist from "../../data/hinnad.json"
+import Input from "../../components/ui/Input";
 
 function HaldaHinnad() {
   const [hinnad, setHinnad] = useState(hinnadFailist);
@@ -37,6 +38,7 @@ function HaldaHinnad() {
 
       <label>Hind</label> <br />
       <input ref={hindRef} type="number" /> <br />
+      <Input />
       <label>Hind sõnana</label> <br />
       <input ref={sonaRef} type="text" /> <br />
       <button onClick={sisesta}>Sisesta</button>

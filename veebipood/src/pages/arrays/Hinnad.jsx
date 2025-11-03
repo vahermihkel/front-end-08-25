@@ -1,5 +1,6 @@
 import { useState } from "react"
 import hinnadFailist from "../../data/hinnad.json"
+import { Link } from "react-router-dom";
 
 function Hinnad() {
   const [hinnad, setHinnad] = useState(hinnadFailist);
@@ -27,17 +28,34 @@ function Hinnad() {
     setHinnad(vastus);
   }
 
+  function arvutaKokku() {
+    let sum = 0;
+    hinnad.forEach(hind => sum = sum + hind.arv);
+    return sum;
+  }
+
+  function otsi(otsing) {
+    const vastus = hinnadFailist.filter(item => item.arv.toString().includes(otsing));
+    setHinnad(vastus);
+  }
+
   return (
     <div>
+      <input onChange={(e) => otsi(e.target.value) } type="text" />
+      <div>Hinnad kokku: {hinnad.length} tk</div>
       <button onClick={sorteeriKasvavalt}>Sorteeri kasvavalt</button>
       <button onClick={sorteeriKahanevalt}>Sorteeri kahanevalt</button>
       <button onClick={filtreeriSuuremadKui10}>Jäta alles suuremad kui 10</button>
       <button onClick={filtreeriVaiksemadKui100}>Jäta alles väiksemad kui 100</button>
-      {hinnad.map(hind => 
+      {hinnad.map((hind, index) => 
         <div key={hind.arv}>
           {hind.arv}
+          <Link to={"/hind/" + index}>
+            <button>Vt lähemalt</button>
+          </Link>
         </div>
       )}
+      <div>Hinnad kokku: {arvutaKokku()}</div>
     </div>
   )
 }

@@ -1,7 +1,7 @@
 #root {
-  max-width: 1280px;
+  /* max-width: 1280px; */
   margin: 0 auto;
-  padding: 2rem;
+  /* padding: 2rem; */
   text-align: center;
 }
 
@@ -36,4 +36,31 @@
 
 .nupp {
   background-color: beige;
+}
+
+.dark-mode {
+  background-color: black;
+  color: white;
+  min-height: 100vh;
+}
+
+.light-mode {
+  background-color: beige;
+  color: black;
+  min-height: 100vh;
+}
+
+.map {
+  height: 300px;
+  border-radius: 30px;
+  margin: 10px;
+  filter: brightness(50%) grayscale(90%);
+}
+
+.Toastify__toast-theme--colored.Toastify__toast--success {
+    background: #32BB78;
+}
+
+.Toastify__toast {
+  height: 50px;
 }

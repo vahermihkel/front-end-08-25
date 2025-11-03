@@ -1,0 +1,20 @@
+[
+  {
+    "kogus": 4,
+    "toode": {
+      "nimi": "Audi",
+      "hind": 40000,
+      "aktiivne": true,
+      "pilt": ""
+    }
+  },
+  {
+    "kogus": 1,
+    "toode": {
+      "nimi": "BMW",
+      "hind": 28177,
+      "aktiivne": false,
+      "pilt": ""
+    }
+  }
+]
